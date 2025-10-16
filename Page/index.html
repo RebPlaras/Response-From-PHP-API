@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP API prac</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center">
+
+    <h1 class="text-4xl font-bold my-8">Mga Binibili ko Dati</h1>
+
+    <div class="container flex justify-around w-4/5 mt-8">
+        <form class="snack-form bg-white p-8 rounded-lg shadow-md text-center w-96" id="form1">
+            <img src="../images/Lumpia Shanghai Cheese.png" alt="Lumpia Shanghai" class="w-full h-48 object-contain rounded-md">
+            <h2 class="text-2xl font-bold mt-4">Lumpia Shanghai - ₱15.00 </h2>
+            <input type="number" name="cash" placeholder="Enter cash amount" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="number" name="quantity" placeholder="Enter quantity" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="hidden" name="snack" value="snack1">
+            <input type="hidden" name="price" value="15">
+            <button type="submit" class="w-full p-3 bg-gray-800 text-white rounded-md cursor-pointer">Buy</button>
+        </form>
+
+        <form class="snack-form bg-white p-8 rounded-lg shadow-md text-center w-96" id="form2">
+            <img src="../images/Dried Mango.jpg" alt="Dried Mango" class="w-full h-48 object-contain rounded-md">
+            <h2 class="text-2xl font-bold mt-4">Dried Mango - ₱20.00 </h2>
+            <input type="number" name="cash" placeholder="Enter cash amount" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="number" name="quantity" placeholder="Enter quantity" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="hidden" name="snack" value="snack2">
+            <input type="hidden" name="price" value="20">
+            <button type="submit" class="w-full p-3 bg-gray-800 text-white rounded-md cursor-pointer">Buy</button>
+        </form>
+
+        <form class="snack-form bg-white p-8 rounded-lg shadow-md text-center w-96" id="form3">
+            <img src="../images/Sweet Corn.png" alt="Sweet Corn" class="w-full h-48 object-contain rounded-md">
+            <h2 class="text-2xl font-bold mt-4">Sweet Corn - ₱25.00 </h2>
+            <input type="number" name="cash" placeholder="Enter cash amount" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="number" name="quantity" placeholder="Enter quantity" class="w-full p-2 my-2 border border-gray-300 rounded-md">
+            <input type="hidden" name="snack" value="snack3">
+            <input type="hidden" name="price" value="25">
+            <button type="submit" class="w-full p-3 bg-gray-800 text-white rounded-md cursor-pointer">Buy</button>
+        </form>
+    </div>
+
+    <div id="response" class="mt-8 p-4 w-4/5 text-center rounded-md"></div>
+
+    <script>
+        document.querySelectorAll('.snack-form').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const formData = new FormData(this);
+                const responseDiv = document.getElementById('response');
+
+                fetch('api.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    responseDiv.innerHTML = '';
+                    responseDiv.classList.remove('bg-green-200', 'text-green-800', 'bg-red-200', 'text-red-800');
+
+                    if (data.success) {
+                        responseDiv.classList.add('bg-green-200', 'text-green-800');
+                        responseDiv.textContent = `Transaction successful! Your change is: ${data.change}`;
+                    } else {
+                        responseDiv.classList.add('bg-red-200', 'text-red-800');
+                        responseDiv.textContent = `Error: ${data.message}`;
+                    }
+                })
+                .catch(error => {
+                    responseDiv.innerHTML = '';
+                    responseDiv.classList.remove('bg-green-200', 'text-green-800', 'bg-red-200', 'text-red-800');
+                    responseDiv.classList.add('bg-red-200', 'text-red-800');
+                    responseDiv.textContent = 'An error occurred while processing your request.';
+                    console.error('Error:', error);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
